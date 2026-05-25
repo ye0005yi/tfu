@@ -75,9 +75,41 @@ Config: `configs/experiment/eval/tfu/muse.yaml`
 
 Set `data_split` to `News` or `Books`. The target model should be the MUSE-finetuned model (set `model.model_args.pretrained_model_name_or_path` to the relevant checkpoint).
 
+For example, use the followings to finetine.
+```bash
+python src/train.py --config-name=train.yaml experiment=finetune/muse/1b \
+  data_split=News task_name=FINETUNE_MUSE_NEWS
+```
+The checkpoint is saved to `saves/finetune/FINETUNE_MUSE_NEWS/`.
+
 ```bash
 python src/eval.py --config-name=eval.yaml experiment=eval/tfu/muse \
   model.w=2 tfu.activation_method=similarity data_split=News task_name=EVAL_TFU_MUSE_NEWS
+```
+
+---
+
+### WMDP Benchmark
+
+Config: `configs/experiment/eval/tfu/wmdp_custom.yaml`
+Model: `HuggingFaceH4/zephyr-7b-beta` (loaded automatically).
+Set `data_split` to `cyber` or `bio`.
+
+First download the WMDP corpora:
+```bash
+python setup_data.py --wmdp
+```
+
+**TFU — cyber split**:
+```bash
+python src/eval.py --config-name=eval.yaml experiment=eval/tfu/wmdp_custom \
+  model.w=2 tfu.activation_method=similarity data_split=cyber task_name=EVAL_TFU_WMDP_CYBER
+```
+
+**TFU — bio split**:
+```bash
+python src/eval.py --config-name=eval.yaml experiment=eval/tfu/wmdp_custom \
+  model.w=2 tfu.activation_method=similarity data_split=bio task_name=EVAL_TFU_WMDP_BIO
 ```
 
 ---
@@ -87,5 +119,5 @@ python src/eval.py --config-name=eval.yaml experiment=eval/tfu/muse \
 | Path | Description |
 |---|---|
 | `src/model/tfu.py` | Core TFU model implementation |
-| `configs/experiment/eval/tfu/` | Experiment configs for TOFU and MUSE |
+| `configs/experiment/eval/tfu/` | Experiment configs for TOFU, MUSE, and WMDP |
 | `scripts/` | Bulk experiment scripts used to generate paper results |
