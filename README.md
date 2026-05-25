@@ -1,7 +1,7 @@
-# TFU — Test-time Unlearning
+# TFU — Training-free Unlearning
 
 > This project is built on top of [OpenUnlearning](https://github.com/locuslab/open-unlearning).
-> See [OPENUNLEARNING_README.md](OPENUNLEARNING_README.md) for full framework documentation, installation, and baseline methods.
+
 
 ---
 
