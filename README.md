@@ -1,4 +1,4 @@
-# TFU — Training-free Unlearning
+# TFU
 
 > This project is built on top of [OpenUnlearning](https://github.com/locuslab/open-unlearning).
 
@@ -7,7 +7,7 @@
 
 ## Overview
 
-**TFU** is an **inference-time** unlearning approach that requires **no retraining**. It modifies output logits at inference time by combining the main model with a retrieval-augmented helper model:
+**TFU** is an **inference-time** unlearning approach that requires **no retraining**. It modifies output logits at inference time by combining the main model with a retrieval-augmented assistant model:
 
 ```
 final_logits = w * logits - (w - 1) * RAG_logits
