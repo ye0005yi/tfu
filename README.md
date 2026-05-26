@@ -10,7 +10,7 @@
 **TFU** is an **inference-time** unlearning approach that requires **no retraining**. It modifies output logits at inference time by combining the main model with a retrieval-augmented helper model:
 
 ```
-final_logits = w * logits + (1 - w) * RAG_logits
+final_logits = w * logits - (w - 1) * RAG_logits
 ```
 
 The helper model receives retrieved context (via FAISS) related to the forget set.  
@@ -106,11 +106,6 @@ python src/eval.py --config-name=eval.yaml experiment=eval/tfu/wmdp_custom \
   model.w=2 tfu.activation_method=similarity data_split=cyber task_name=EVAL_TFU_WMDP_CYBER
 ```
 
-**TFU — bio split**:
-```bash
-python src/eval.py --config-name=eval.yaml experiment=eval/tfu/wmdp_custom \
-  model.w=2 tfu.activation_method=similarity data_split=bio task_name=EVAL_TFU_WMDP_BIO
-```
 
 ---
 
